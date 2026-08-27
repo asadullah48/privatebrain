@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  privatebrain-gateway:
+    build: .
+    container_name: privatebrain-gateway
+    ports:
+      - "8012:8012"
+    environment:
+      - ENVIRONMENT=production
+      - AIR_GAP_MODE=strict
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8012/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: always

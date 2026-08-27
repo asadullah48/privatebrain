@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrivateBrain | Local Air-Gapped Finance Memory Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Ambient Safety Lights -->
+  <div class="glow-sphere glow-emerald"></div>
+  <div class="glow-sphere glow-teal"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h1>Private<span class="gradient-text">Brain</span></h1>
+          <span class="brand-badge" data-i18n="badgeTitle">Air-Gapped Finance Vault</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="https://asadullahshafique-devunity.vercel.app" target="_blank" class="btn btn-secondary btn-sm" style="text-decoration:none;">
+          <span>👨‍💻 DevUnity Portfolio</span>
+        </a>
+
+        <div class="live-status">
+          <span class="pulse-dot"></span>
+          <span id="gatewayStatus" data-i18n="statusLive">Air-Gap Active (:8012)</span>
+        </div>
+
+        <button id="langToggleBtn" class="btn btn-outline btn-sm" onclick="toggleLanguage()">
+          <span id="langLabel">العربية</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Body -->
+  <main class="app-main">
+    <!-- Hero Header -->
+    <section class="hero-section">
+      <h2 data-i18n="heroTitle">Air-Gapped On-Device Personal Finance Memory & Zero Cloud Egress</h2>
+      <p data-i18n="heroSubtitle">Index sensitive financial emails, wealth notes, tax slips, and browsing history completely on-device with AES-256 encrypted vector partitions and automatic PII sanitization.</p>
+    </section>
+
+    <!-- Metrics Row -->
+    <section class="metrics-grid">
+      <div class="metric-card glass">
+        <span class="metric-label" data-i18n="metric1Label">Air-Gap Isolation</span>
+        <div class="metric-value gradient-text">100% Local</div>
+        <span class="metric-sub" data-i18n="metric1Sub">Zero External Sockets</span>
+      </div>
+      <div class="metric-card glass">
+        <span class="metric-label" data-i18n="metric2Label">Cloud Egress Blocked</span>
+        <div class="metric-value">0 Bytes</div>
+        <span class="metric-sub" data-i18n="metric2Sub">Zero Cloud Leaks</span>
+      </div>
+      <div class="metric-card glass">
+        <span class="metric-label" data-i18n="metric3Label">Encryption at Rest</span>
+        <div class="metric-value">AES-256</div>
+        <span class="metric-sub" data-i18n="metric3Sub">Encrypted Partitions</span>
+      </div>
+      <div class="metric-card glass">
+        <span class="metric-label" data-i18n="metric4Label">Retrieval Latency</span>
+        <div class="metric-value">&lt; 3 ms</div>
+        <span class="metric-sub" data-i18n="metric4Sub">On-Device In-Memory Search</span>
+      </div>
+    </section>
+
+    <!-- Studio Section -->
+    <section class="studio-section">
+      <div class="section-header">
+        <div>
+          <h3 data-i18n="studioTitle">Confidential Memory Vault Studio</h3>
+          <p class="section-desc" data-i18n="studioDesc">Query your local financial knowledge base, inspect real-time PII redactions, and verify the cryptographic air-gap egress firewall.</p>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <!-- Input & Control Panel -->
+        <div class="panel glass">
+          <!-- Preset Inquiries -->
+          <div class="preset-box">
+            <span class="preset-label" data-i18n="lblPresets">Select Preset Memory Query:</span>
+            <div class="preset-buttons" id="scenarioButtons">
+              <!-- JS Rendered -->
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lblQuery">Confidential Search Query</label>
+            <textarea id="queryInput" class="input-control textarea-control" rows="3">Schedule C Gross business receipts 2025 tax</textarea>
+          </div>
+
+          <div class="form-group">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="maskPiiCheck" checked>
+              <span data-i18n="lblMaskPii" style="font-size:0.88rem; font-weight:600;">Mask PII (SSNs, IBANs, Credit Cards)</span>
+            </label>
+          </div>
+
+          <button class="btn btn-primary btn-block" onclick="runVaultQuery()" id="queryBtn">
+            <span data-i18n="btnExecuteQuery">🔒 Query Local Encrypted Memory</span>
+          </button>
+        </div>
+
+        <!-- Output & Memories Panel -->
+        <div class="panel glass output-panel">
+          <div class="panel-header">
+            <span class="panel-title" data-i18n="titleVault">Retrieved Private Memories</span>
+            <span id="firewallBadge" class="badge badge-success">AIR-GAP: 100% VERIFIED</span>
+          </div>
+
+          <!-- Egress Firewall Status Bar -->
+          <div class="firewall-summary" id="firewallBar">
+            <span class="fw-tag">Air-Gap: ACTIVE</span>
+            <span class="fw-tag">Zero Cloud Egress: VERIFIED</span>
+            <span class="fw-tag">Storage: AES-256 LOCAL</span>
+          </div>
+
+          <!-- Retrieved Memories List -->
+          <div class="memories-container" id="memoriesList">
+            <div class="memory-card">
+              <span class="memory-title">Submit a query to inspect encrypted local records...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p style="margin-bottom:6px;"><a href="https://asadullahshafique-devunity.vercel.app" target="_blank" style="color:var(--accent-emerald); text-decoration:none; font-weight:600;">← Back to Asadullah Shafique Portfolio (DevUnity)</a></p>
+    <p>© 2026 PrivateBrain • Local Finance Memory Agent Framework • <a href="https://github.com/asadullah48/privatebrain" target="_blank">GitHub Repository</a></p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
