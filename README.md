@@ -73,6 +73,34 @@ uvicorn privatebrain.server:app --host 127.0.0.1 --port 8012 --reload
 
 ---
 
+## 🤖 Agentic AI Alignment
+
+- **Autonomy** — IndexerAgent → MemoryAgent → PrivacyAgent index, retrieve,
+  and mask personal data on their own, with no cloud round-trip required
+  for any step.
+- **Resilience** — PrivacyAgent's egress firewall intercepts outbound
+  network calls itself rather than relying on a policy document —
+  air-gapping is enforced in code, and the ephemeral scratchpad purges
+  decrypted data immediately after each query so a crash can't leak state.
+- **Adaptivity** — MemoryAgent's cosine-similarity retrieval works over
+  whatever's been indexed (emails, notes, tax slips, browsing history), so
+  adding a new personal-data source extends `IndexerAgent` without
+  touching retrieval or the privacy firewall.
+
+### Roadmap
+
+- Expose IndexerAgent/MemoryAgent as MCP tools scoped to run only inside
+  an air-gapped sandbox, so a larger personal-assistant agent can query
+  this vault without ever getting direct data access itself.
+- Extend the AES-256 vault to sync (still encrypted, still local) across
+  a user's own devices without introducing a cloud dependency.
+
+## 🤖 Author
+
+Built by **Asadullah Shafique**.
+
+🔗 Explore my portfolio showcasing Agentic AI projects and real-world applications: [asadullahshafique-devunity.vercel.app](https://asadullahshafique-devunity.vercel.app)
+
 ## 🌐 Connected Ecosystem & Portfolio
 
 - **DevUnity Portfolio**: [https://asadullahshafique-devunity.vercel.app](https://asadullahshafique-devunity.vercel.app)
